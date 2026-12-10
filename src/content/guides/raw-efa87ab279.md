@@ -4,6 +4,12 @@ organization: "Fungal Infection Network of Switzerland（FUNGINOS）"
 year: 2025
 version: "2025版"
 reviewDate: "2026-11-09"
+sourceUrl: "https://doi.org/10.1111/myc.70132"
+# 分发许可：PDF 首页载明 Creative Commons Attribution-NonCommercial License
+# （允许非商业性使用、分发与复制，需署名）。原文 PDF 已复制到下方路径，供邮件附件使用。
+pdfFile: "netlify/functions/email-assets/funginos-invasive-pulmonary-aspergillosis-2025.pdf"
+pdfLicense: "CC BY-NC（署名-非商业性使用）"
+pdfDistributionVerified: true
 docType:
   - "指南"
 pathogens:

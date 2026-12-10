@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import EmailSend from '../../components/EmailSend.astro';
 import { getCollection } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -18,6 +19,12 @@ const { data } = guide;
 const allGuides = await getCollection('guides');
 const guideTitle = (slug?: string) =>
   slug ? (allGuides.find((g) => g.slug === slug)?.data.title ?? slug) : '';
+
+// 邮件发送形式：仅当 PDF 已核实允许分发时才附带；原文缺失时明确标注仅站内详情。
+const hasVerifiedPdf = Boolean(data.pdfFile && data.pdfDistributionVerified);
+const deliveryMode: 'pdf' | 'pdf-site' | 'link' | 'site' = hasVerifiedPdf
+  ? (data.sourceUrl ? 'pdf' : 'pdf-site')
+  : (data.sourceUrl ? 'link' : 'site');
 ---
 
 <BaseLayout title={data.title} description={data.description}>
@@ -139,6 +146,9 @@ const guideTitle = (slug?: string) =>
     <div class="mt-6">
       <Content />
     </div>
+
+    <!-- 发送到邮箱 -->
+    <EmailSend recordId={`guide:${guide.slug}`} title={data.title} mode={deliveryMode} />
 
     <!-- 原文链接 -->
     <div class="mt-8 border-t border-neutral-200 pt-6">

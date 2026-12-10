@@ -13,6 +13,11 @@ const guides = defineCollection({
       sourceUrl: z.string().url().optional(),      // 原文链接（raw_materials 本地解析可缺省）
       reviewDate: z.string(),                     // 整理审核日期（ISO，如 2026-11-01）
 
+      // —— 邮件分发 PDF（仅登记已核实允许邮件分发的原文）——
+      pdfFile: z.string().optional(),             // 相对仓库根目录的 PDF 路径（如 netlify/functions/email-assets/xxx.pdf）
+      pdfLicense: z.string().optional(),          // 分发许可说明（如 CC BY-NC，需署名/非商业）
+      pdfDistributionVerified: z.boolean().default(false), // 是否已核实允许邮件分发；false 时不附带 PDF
+
       // —— 多维分类（均为多选标签）——
 
       // 1) 指南共识（Type）：指南 / 专家共识 / 推荐依据

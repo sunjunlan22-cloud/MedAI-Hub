@@ -6,6 +6,9 @@ node_modules/
 dist/
 .astro/
 
+# ===== 服务端邮件内容目录（构建期生成）=====
+netlify/functions/email-catalog.generated.json
+
 # ===== Python 缓存 =====
 scripts/__pycache__/
 __pycache__/

@@ -6,6 +6,7 @@
   "packageManager": "pnpm@12.18.0",
   "scripts": {
     "dev": "astro dev",
+    "prebuild": "node scripts/build-email-catalog.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",

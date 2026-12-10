@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import EmailSend from '../../components/EmailSend.astro';
 import researchData from '../../data/auto/research.json';
 import zhData from '../../data/manual/research-zh.json';
 import type { ResearchNews } from '../../types/news';
@@ -72,6 +73,8 @@ const publicationStatusLabel: Record<string, string> = {
   preprint: '预印本',
   inReview: '在审',
 };
+
+const deliveryMode: 'link' | 'site' = item.sourceUrl ? 'link' : 'site';
 
 ---
 
@@ -222,6 +225,13 @@ const publicationStatusLabel: Record<string, string> = {
         </ul>
       </section>
     )}
+
+    <!-- 发送到邮箱 -->
+    <EmailSend
+      recordId={`research:${item.id}`}
+      title={zhTitle(item)}
+      mode={deliveryMode}
+    />
 
     <!-- 外链 -->
     <section class="mt-8 border-t border-neutral-200 pt-6">

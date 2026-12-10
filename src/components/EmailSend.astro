@@ -1,0 +1,178 @@
+---
+interface Props {
+  recordId: string;
+  title: string;
+  mode: 'pdf' | 'pdf-site' | 'link' | 'site';
+}
+
+const { recordId, title, mode } = Astro.props;
+
+const modeLabel: Record<Props['mode'], string> = {
+  pdf: 'PDF 附件＋链接',
+  'pdf-site': 'PDF 附件（仅站内详情）',
+  link: '仅链接',
+  site: '仅站内详情',
+};
+
+const inputId = `email-${recordId.replace(/[^a-zA-Z0-9_-]/g, '-')}`;
+---
+
+<section
+  class="mt-6 rounded-xl border border-blue-200 bg-blue-50/50 p-4"
+  data-email-send
+  data-record-id={recordId}
+>
+  <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <p class="text-sm font-medium text-neutral-900">发送本文到邮箱</p>
+      <p class="mt-1 text-xs text-neutral-500">无需登录。发送前请确认标题与本次将收到的内容形式。</p>
+    </div>
+    <button
+      type="button"
+      data-email-toggle
+      class="shrink-0 rounded-lg border border-blue-300 bg-white px-4 py-2 text-sm font-medium text-blue-700 transition hover:bg-blue-50"
+    >
+      发送到邮箱
+    </button>
+  </div>
+
+  <div data-email-panel class="mt-4 hidden border-t border-blue-200 pt-4">
+    <div class="rounded-lg bg-white p-3 ring-1 ring-blue-100">
+      <p class="text-xs text-neutral-500">本次发送</p>
+      <p class="mt-1 text-sm font-semibold leading-snug text-neutral-900">{title}</p>
+      <p class="mt-2 text-xs text-neutral-600">
+        你将收到：
+        <span class="ml-1 inline-block rounded bg-blue-50 px-2 py-0.5 font-medium text-blue-700">{modeLabel[mode]}</span>
+      </p>
+      {mode === 'site' && (
+        <p class="mt-2 text-xs text-amber-700">原文地址暂未收录，本次仅发送站内详情。</p>
+      )}
+    </div>
+
+    <form data-email-form class="mt-3" novalidate>
+      <label for={inputId} class="text-xs font-medium text-neutral-700">收件邮箱</label>
+      <div class="mt-1 flex flex-col gap-2 sm:flex-row">
+        <input
+          id={inputId}
+          name="email"
+          type="email"
+          inputmode="email"
+          autocomplete="email"
+          required
+          placeholder="doctor@example.com"
+          class="min-w-0 flex-1 rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+        />
+        <button
+          type="submit"
+          data-email-submit
+          class="shrink-0 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          确认发送
+        </button>
+      </div>
+    </form>
+    <p data-email-status class="mt-2 min-h-4 text-xs text-neutral-600" aria-live="polite"></p>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('[data-email-send]').forEach(function (root) {
+      if (root.dataset.bound === '1') return;
+      root.dataset.bound = '1';
+
+      var toggle = root.querySelector('[data-email-toggle]');
+      var panel = root.querySelector('[data-email-panel]');
+      var form = root.querySelector('[data-email-form]');
+      var input = root.querySelector('input[type="email"]');
+      var submit = root.querySelector('[data-email-submit]');
+      var status = root.querySelector('[data-email-status]');
+      var recordId = root.dataset.recordId || '';
+      var sending = false;
+      var sent = false;
+
+      function setStatus(message, tone) {
+        if (!status) return;
+        status.textContent = message;
+        status.className = 'mt-2 min-h-4 text-xs ' + (
+          tone === 'success'
+            ? 'text-green-700'
+            : tone === 'warn'
+              ? 'text-amber-700'
+              : 'text-neutral-600'
+        );
+      }
+
+      function resetSubmit() {
+        sending = false;
+        if (submit) {
+          submit.disabled = false;
+          submit.textContent = '确认发送';
+        }
+        if (input) input.disabled = false;
+      }
+
+      if (toggle && panel) {
+        toggle.addEventListener('click', function () {
+          panel.classList.toggle('hidden');
+          if (!panel.classList.contains('hidden') && input && !sent) input.focus();
+        });
+      }
+
+      if (!form || !input || !submit || !panel) return;
+
+      form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        if (sending || sent) return;
+
+        var email = input.value.trim();
+        if (!email) {
+          setStatus('请填写邮箱地址。', 'warn');
+          input.focus();
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+          setStatus('邮箱格式不正确，请检查后重试。', 'warn');
+          input.focus();
+          return;
+        }
+
+        sending = true;
+        submit.disabled = true;
+        input.disabled = true;
+        submit.textContent = '正在提交…';
+        setStatus('正在提交发送请求…', 'info');
+
+        try {
+          var response = await fetch('/api/send-literature', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: email, id: recordId }),
+          });
+          var data = await response.json().catch(function () {
+            return { ok: false, message: '服务端返回异常，请稍后重试。' };
+          });
+
+          if (response.ok && data.ok) {
+            sent = true;
+            submit.textContent = '已发送';
+            if (data.attachment === 'fallback') {
+              setStatus('已提交发送，请查收邮箱（PDF 附件读取失败，邮件中已改发原文链接）。', 'success');
+            } else {
+              setStatus('已提交发送，请查收邮箱', 'success');
+            }
+            return;
+          }
+
+          setStatus(data.message || '发送失败，请重试。', 'warn');
+          resetSubmit();
+          input.focus();
+        } catch (error) {
+          setStatus('发送失败：' + (error && error.message ? error.message : '网络错误') + '，请重试。', 'warn');
+          resetSubmit();
+          input.focus();
+        }
+      });
+    });
+  })();
+</script>
