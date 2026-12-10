@@ -3,6 +3,7 @@ title: "中国产超广谱β-内酰胺酶肠杆菌科细菌感染应对策略专
 organization: "周华、李光辉、陈佰义、卓超等国内专家"
 year: 2014
 version: "2014 版"
+versionLabel: "旧版（2014）"
 sourceUrl: "https://doi.org/10.3760/cma.j.issn.0376-2491.2014.24.003"
 reviewDate: "2026-12-10"
 docType:

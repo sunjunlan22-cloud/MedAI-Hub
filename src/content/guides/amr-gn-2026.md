@@ -3,6 +3,7 @@ title: "耐药革兰阴性菌感染治疗指南（IDSA AMR Guidance）"
 organization: "IDSA"
 year: 2026
 version: "2026 更新版"
+versionLabel: "当前版（2026）"
 sourceUrl: "https://www.idsociety.org/practice-guideline/amr-guidance/"
 reviewDate: "2026-11-12"
 docType:

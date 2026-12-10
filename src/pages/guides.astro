@@ -139,6 +139,11 @@ const guides = (await getCollection('guides', ({ data }) => !data.draft))
               <span>{guide.data.year}</span>
               <span>·</span>
               <span>{guide.data.version}</span>
+              {guide.data.versionLabel && (
+                <span class={`rounded px-2 py-0.5 font-medium ${guide.data.versionLabel.includes('旧版') || guide.data.versionLabel.includes('上一版') ? 'bg-amber-50 text-amber-700' : 'bg-green-50 text-green-700'}`}>
+                  {guide.data.versionLabel}
+                </span>
+              )}
               {guide.data.docType.map((t) => (
                 <span class="rounded bg-emerald-50 px-2 py-0.5 font-medium text-emerald-700">{t}</span>
               ))}

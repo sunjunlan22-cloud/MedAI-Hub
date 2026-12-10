@@ -3,6 +3,7 @@ title: "热病：桑福德抗微生物治疗指南（新译第 55 版）"
 organization: "Sanford Guide / 中国协和医科大学出版社"
 year: 2026
 version: "第 55 版（中文新译版）"
+versionLabel: "当前版（第 55 版，2026）"
 sourceUrl: "https://isbnsearch.org/isbn/9787567928534"
 reviewDate: "2026-12-10"
 docType:

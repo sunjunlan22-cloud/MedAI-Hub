@@ -42,6 +42,7 @@ const guides = defineCollection({
       supersedes: z.string().optional(),                  // 本版所替代的旧版 slug
       supersededBy: z.string().optional(),                // 已替代本版的新版 slug
       relatedGuides: z.array(z.string()).default([]),     // 同主题相关指南 slug（不做替代关系判断）
+      versionLabel: z.string().optional(),                // 页面展示的版本状态，如“当前版（2026）”“旧版（2021）”
 
       // —— 兼容旧字段 ——
       syndromes: z.array(z.string()).default([]), // 适用综合征/临床问题

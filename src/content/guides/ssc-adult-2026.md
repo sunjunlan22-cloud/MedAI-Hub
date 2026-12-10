@@ -3,6 +3,7 @@ title: "拯救脓毒症运动：成人脓毒症与脓毒性休克管理国际指
 organization: "SCCM/ESICM（Surviving Sepsis Campaign）"
 year: 2026
 version: "2026 版"
+versionLabel: "当前版（2026）"
 sourceUrl: "https://doi.org/10.1007/s00134-026-08361-1"
 reviewDate: "2026-12-10"
 docType:

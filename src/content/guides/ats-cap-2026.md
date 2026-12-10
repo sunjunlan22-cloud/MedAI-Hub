@@ -3,6 +3,7 @@ title: "成人社区获得性肺炎诊断与管理指南（ATS 2026）"
 organization: "American Thoracic Society（ATS）"
 year: 2026
 version: "2026 版（2026-01 发表）"
+versionLabel: "当前版（2026）"
 sourceUrl: "https://doi.org/10.1164/rccm.202507-1692ST"
 reviewDate: "2026-12-10"
 docType:

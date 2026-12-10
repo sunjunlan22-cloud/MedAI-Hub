@@ -3,6 +3,7 @@ title: "流感病毒感染的诊断、治疗和预防执行摘要（SEIMC 共识
 organization: "SEIMC（西班牙感染病与临床微生物学会）等"
 year: 2023
 version: "2023 版"
+versionLabel: "当前版（2023，西班牙文原文）"
 sourceUrl: "https://doi.org/10.1016/j.aprim.2023.102629"
 reviewDate: "2026-12-10"
 docType:

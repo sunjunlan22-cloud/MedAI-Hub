@@ -36,6 +36,11 @@ const guideTitle = (slug?: string) =>
       <span class="rounded bg-blue-50 px-2.5 py-1 font-medium text-blue-700">{data.organization}</span>
       <span class="rounded bg-neutral-100 px-2.5 py-1 text-neutral-600">{data.year}</span>
       <span class="rounded bg-neutral-100 px-2.5 py-1 text-neutral-600">{data.version}</span>
+      {data.versionLabel && (
+        <span class={`rounded px-2.5 py-1 font-medium ${data.versionLabel.includes('旧版') || data.versionLabel.includes('上一版') ? 'bg-amber-50 text-amber-700' : 'bg-green-50 text-green-700'}`}>
+          {data.versionLabel}
+        </span>
+      )}
       <span class="rounded bg-green-50 px-2.5 py-1 text-green-700">审核：{data.reviewDate}</span>
       {data.docType.map((t) => (
         <span class="rounded bg-emerald-50 px-2.5 py-1 font-medium text-emerald-700">{t}</span>

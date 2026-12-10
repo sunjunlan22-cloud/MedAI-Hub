@@ -3,6 +3,7 @@ title: "临床产超广谱β-内酰胺酶肠杆菌目细菌感染应对策略专
 organization: "卓超、徐英春、俞云松等发起，联合多学科专家制定"
 year: 2025
 version: "2025 版"
+versionLabel: "当前版（2025）"
 sourceUrl: "https://doi.org/10.12290/xhyxzz.2025-0494"
 reviewDate: "2026-12-10"
 docType:

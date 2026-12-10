@@ -3,6 +3,7 @@ title: "临床重症与药学超说明书用药专家共识（2025 版）"
 organization: "广东省药学会重症医学用药专家委员会"
 year: 2025
 version: "2025 版"
+versionLabel: "当前版（2025）"
 sourceUrl: "http://sinopharmacy.com.cn/download"
 reviewDate: "2026-12-10"
 docType:
