@@ -38,6 +38,7 @@ susceptibilityStandards:
   - "CLSI/EUCAST 药敏折点"
 evidenceQuality: "原文未评估（Guidance，提供治疗建议）"
 recommendationGrade: "建议级（非正式 GRADE 分级）"
+supersedes: "idsa-amr-2024"
 tags:
   - "CRE"
   - "CRAB"

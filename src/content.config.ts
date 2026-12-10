@@ -38,6 +38,11 @@ const guides = defineCollection({
       evidenceQuality: z.string().optional(),             // 证据质量（原文分级或「原文未评估」）
       recommendationGrade: z.string().optional(),         // 推荐等级（原文分级）
 
+      // —— 版本关联（可选，用于新旧版指南互链）——
+      supersedes: z.string().optional(),                  // 本版所替代的旧版 slug
+      supersededBy: z.string().optional(),                // 已替代本版的新版 slug
+      relatedGuides: z.array(z.string()).default([]),     // 同主题相关指南 slug（不做替代关系判断）
+
       // —— 兼容旧字段 ——
       syndromes: z.array(z.string()).default([]), // 适用综合征/临床问题
       antibioticClasses: z.array(z.string()).default([]), // 抗菌药物分类

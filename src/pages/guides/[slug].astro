@@ -13,6 +13,11 @@ export async function getStaticPaths() {
 const { guide } = Astro.props;
 const { Content } = await guide.render();
 const { data } = guide;
+
+// 版本关联：用于在新旧版指南详情页之间互链，保留各自原有详情页地址
+const allGuides = await getCollection('guides');
+const guideTitle = (slug?: string) =>
+  slug ? (allGuides.find((g) => g.slug === slug)?.data.title ?? slug) : '';
 ---
 
 <BaseLayout title={data.title} description={data.description}>
@@ -93,6 +98,37 @@ const { data } = guide;
         </div>
       )}
     </div>
+
+    <!-- 版本关联（新旧版互链） -->
+    {(data.supersedes || data.supersededBy || data.relatedGuides.length > 0) && (
+      <div class="mt-4 rounded-lg border border-amber-200 bg-amber-50/60 p-3 text-sm text-amber-900">
+        <span class="font-medium">版本关系：</span>
+        {data.supersedes && (
+          <span class="mr-3">
+            本版替代旧版
+            <a href={`/guides/${data.supersedes}`} class="underline hover:text-blue-700">
+              {guideTitle(data.supersedes)}
+            </a>
+          </span>
+        )}
+        {data.supersededBy && (
+          <span class="mr-3">
+            已有更新版本
+            <a href={`/guides/${data.supersededBy}`} class="underline hover:text-blue-700">
+              {guideTitle(data.supersededBy)}
+            </a>
+          </span>
+        )}
+        {data.relatedGuides.map((slug) => (
+          <span class="mr-3">
+            相关指南
+            <a href={`/guides/${slug}`} class="underline hover:text-blue-700">
+              {guideTitle(slug)}
+            </a>
+          </span>
+        ))}
+      </div>
+    )}
 
     <!-- 正文 -->
     <div class="mt-6">

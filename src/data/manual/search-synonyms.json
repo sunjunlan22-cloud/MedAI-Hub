@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-11-17",
+  "updatedAt": "2026-12-10",
   "description": "统一检索的术语映射与输入联想（医学文献检索第二版）。queries 为触发词，expansions 为参与匹配的规范术语集合；ambiguous=true 时检索结果上方会显示说明，不做静默强制映射。覆盖常用抗感染药品、病原体、耐药菌与缩写。",
   "concepts": [
     {
@@ -396,6 +396,51 @@
       "queries": ["COPD", "慢阻肺", "慢性阻塞性肺疾病", "chronic obstructive pulmonary disease", "AECOPD"],
       "expansions": ["COPD", "慢阻肺", "慢性阻塞性肺疾病", "chronic obstructive pulmonary disease", "AECOPD"],
       "source": "疾病中英文命名对照（GOLD 慢性阻塞性肺疾病全球倡议）",
+      "ambiguous": false,
+      "note": ""
+    },
+    {
+      "id": "esbl",
+      "label": "ESBL / ESBL-E = 产超广谱β-内酰胺酶肠杆菌目（extended-spectrum β-lactamase-producing Enterobacterales）",
+      "queries": ["ESBL", "ESBL-E", "ESBLs", "产ESBL", "产超广谱β-内酰胺酶", "超广谱β-内酰胺酶"],
+      "expansions": ["ESBL", "ESBL-E", "产ESBL", "产超广谱β-内酰胺酶", "超广谱β-内酰胺酶", "extended-spectrum β-lactamase"],
+      "source": "临床微生物学常用缩写（IDSA / 中国专家共识）",
+      "ambiguous": false,
+      "note": ""
+    },
+    {
+      "id": "mdro",
+      "label": "MDRO = 多重耐药菌（multidrug-resistant organism）",
+      "queries": ["MDRO", "MDROs", "多重耐药菌", "多重耐药"],
+      "expansions": ["MDRO", "多重耐药菌", "多重耐药", "multidrug-resistant organism"],
+      "source": "临床微生物学常用缩写",
+      "ambiguous": false,
+      "note": ""
+    },
+    {
+      "id": "cro",
+      "label": "CRO = 碳青霉烯耐药菌（carbapenem-resistant organism）",
+      "queries": ["CRO", "CROs", "碳青霉烯耐药菌", "碳青霉烯耐药"],
+      "expansions": ["CRO", "碳青霉烯耐药菌", "碳青霉烯耐药", "carbapenem-resistant organism"],
+      "source": "临床微生物学常用缩写（中国耐药监测）",
+      "ambiguous": true,
+      "note": "CRO 为碳青霉烯耐药菌的统称，具体可指 CRE、CRAB、CRPA 等；如检索结果过宽，请改用具体菌种缩写。"
+    },
+    {
+      "id": "cr-gnb",
+      "label": "CR-GNB = 碳青霉烯耐药革兰阴性菌（carbapenem-resistant Gram-negative bacilli）",
+      "queries": ["CR-GNB", "CRGNB", "碳青霉烯耐药革兰阴性菌", "碳青霉烯类耐药革兰阴性菌"],
+      "expansions": ["CR-GNB", "CRGNB", "碳青霉烯耐药革兰阴性菌", "碳青霉烯类耐药革兰阴性菌", "carbapenem-resistant Gram-negative"],
+      "source": "临床微生物学常用缩写（中国 CR-GNB 指南）",
+      "ambiguous": false,
+      "note": ""
+    },
+    {
+      "id": "dtr-pa",
+      "label": "DTR-PA = 难治耐药铜绿假单胞菌（difficult-to-treat resistant Pseudomonas aeruginosa）",
+      "queries": ["DTR-PA", "DTRPA", "难治耐药铜绿假单胞菌", "难治性耐药铜绿假单胞菌"],
+      "expansions": ["DTR-PA", "DTRPA", "难治耐药铜绿假单胞菌", "difficult-to-treat resistant Pseudomonas aeruginosa"],
+      "source": "临床微生物学常用缩写（IDSA AMR Guidance）",
       "ambiguous": false,
       "note": ""
     }
