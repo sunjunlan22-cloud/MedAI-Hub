@@ -28,6 +28,7 @@ const contentTypeLabel: Record<string, { text: string; class: string }> = {
   policy: { text: '政策动态', class: 'bg-blue-50 text-blue-700 border border-blue-200' },
   approval: { text: '药品审批', class: 'bg-emerald-50 text-emerald-700 border border-emerald-200' },
   surveillance: { text: '耐药监测', class: 'bg-orange-50 text-orange-700 border border-orange-200' },
+  publicHealth: { text: '呼吸道监测', class: 'bg-sky-50 text-sky-700 border border-sky-200' },
   news: { text: '行业动态', class: 'bg-neutral-100 text-neutral-600 border border-neutral-200' },
   resource: { text: '资源', class: 'bg-neutral-100 text-neutral-600 border border-neutral-200' },
 };
@@ -163,6 +164,29 @@ function formatDate(iso?: string | null) {
             原始 PDF →
           </a>
         )}
+      </section>
+    )}
+
+    <!-- 呼吸道病原监测（中国疾控中心周报）：结构化监测数据 -->
+    {item.contentType === 'publicHealth' && (
+      <section class="mt-8">
+        <h2 class="mb-3 text-lg font-semibold">呼吸道病原监测 · 结构化数据</h2>
+        {(item.pathogens?.length ?? 0) > 0 && (
+          <div class="mb-3 flex flex-wrap items-center gap-2">
+            <span class="text-sm font-medium text-neutral-500">主要病原体：</span>
+            {item.pathogens!.map((p) => (
+              <span class="rounded bg-sky-50 px-2 py-0.5 text-xs text-sky-700">{p}</span>
+            ))}
+          </div>
+        )}
+        {abstractText ? (
+          <div class="rounded-lg border border-neutral-200 bg-neutral-50 p-4">
+            <p class="whitespace-pre-line text-sm leading-relaxed text-neutral-700" set:html={abstractHtml} />
+          </div>
+        ) : (
+          <p class="text-sm text-neutral-500">暂无结构化监测数据。</p>
+        )}
+        <p class="mt-2 text-xs text-neutral-400">数据口径：中国疾控中心全国急性呼吸道传染病哨点监测周报；本站仅保留周报摘要指标，完整数据以官方原文为准。</p>
       </section>
     )}
 

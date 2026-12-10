@@ -25,6 +25,7 @@ export type ContentType =
   | 'guideline'
   | 'consensus'
   | 'surveillance'
+  | 'publicHealth'
   | 'news'
   | 'resource'
   | 'other';

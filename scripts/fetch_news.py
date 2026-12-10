@@ -269,6 +269,8 @@ ANTI_INFECTIVE_PATTERNS = [
     r"vancomycin", r"万古霉素", r"daptomycin", r"达托霉素", r"linezolid", r"利奈唑胺",
     r"tedizolid", r"泰地唑胺", r"aztreonam", r"氨曲南", r"piperacillin", r"哌拉西林",
     r"levofloxacin", r"左氧氟沙星", r"moxifloxacin", r"莫西沙星", r"amikacin", r"阿米卡星",
+    r"contezolid", r"康替唑胺", r"baloxavir", r"玛巴洛沙韦", r"oseltamivir", r"奥司他韦",
+    r"peramivir", r"帕拉米韦", r"zanamivir", r"扎那米韦",
     r"\bMRSA\b", r"\bCRE\b", r"\bCRAB\b", r"\bCRPA\b", r"\bESBL\b", r"耐药菌",
 ]
 
@@ -284,6 +286,14 @@ NMPA_COLUMNS = [
     ("NMPA 药品监管动态", "https://www.nmpa.gov.cn/yaopin/ypjgdt/index.html", "policy"),
     ("NMPA 药品批件发布", "https://www.nmpa.gov.cn/zwfw/zwfwpjfbzs/pjfbzsyp/yppjfbzs/index.html", "approval"),
 ]
+
+# 中国疾控中心官方监测栏目（静态列表页，可直接解析标题 + 真实发布日期）
+# 「全国急性呼吸道传染病哨点监测情况」按周连续更新，是呼吸道病原监测的权威一手来源。
+# 注意：该栏目属于呼吸道病原监测，不得归入「耐药监测」分类。
+CDC_SENTINEL_URL = "https://www.chinacdc.cn/jksj/jksj04_14275/"
+CDC_SENTINEL_NAME = "中国疾控中心·全国急性呼吸道传染病哨点监测"
+CDC_SENTINEL_SINCE = "2026-11-15"  # 本站自该日期起纳入该栏目，避免首次接入一次性回灌全部历史周报
+CDC_DETAIL_LIMIT = 5  # 仅抓取最新 5 条详情页用于补全 ILI% 与病原体阳性率，避免过度请求
 
 # ============================================================
 # 国内来源人工维护清单（暂无稳定自动采集能力）
@@ -488,6 +498,54 @@ MANUAL_INDUSTRY_NEWS = [
         "marketAccessType": "nmpa",
     },
     {
+        "id": "ind-nmpa-baloxavir-2026",
+        "title": "国家药监局批准 1 类创新药氘玛巴洛沙韦片（先林达）上市",
+        "eventTime": "2026-11-26",
+        "publishTime": "2026-11-26T00:00:00+08:00",
+        "sourceName": "国家药品监督管理局（NMPA）",
+        "sourceUrl": "https://www.nmpa.gov.cn/directory/web/nmpa/zhuanti/cxylqx/cxypxx/20261126172344106.html",
+        "category": "政策动态",
+        "contentType": "approval",
+        "tags": ["NMPA", "氘玛巴洛沙韦", "先林达", "流感", "抗病毒", "创新药"],
+        "summary": "国家药监局批准嘉兴安帝康生物科技有限公司申报的 1 类创新药氘玛巴洛沙韦片（商品名先林达）上市，适用于既往健康的 12 岁及以上青少年和成人单纯性甲型和乙型流感患者的治疗，不包括存在流感相关并发症高风险的患者。",
+        "impact": "为甲型和乙型流感提供新的口服抗病毒治疗选择，可能影响流感高发季门诊抗病毒用药选择与后续医保准入。",
+        "abstract": "国家药监局批准 1 类创新药氘玛巴洛沙韦片（先林达）上市，适用于既往健康的 12 岁及以上青少年和成人单纯性甲型和乙型流感患者，不包括存在流感相关并发症高风险的患者。\n\n原文入口：\n国家药监局批准氘玛巴洛沙韦片上市（2026-11-26）：https://www.nmpa.gov.cn/directory/web/nmpa/zhuanti/cxylqx/cxypxx/20261126172344106.html",
+        "scores": {"policyImpact": 8, "marketImpact": 8, "breakthrough": 8, "competitiveImpact": 7, "timelinessAuthority": 10, "totalScore": 41},
+        "totalScore": 41,
+        "isCluster": False,
+        "factType": "fact",
+        "sourceType": "regulatory",
+        "sourceId": "nmpa-manual",
+        "language": "zh",
+        "geographicScope": "china",
+        "approvalStatus": "approved",
+        "marketAccessType": "nmpa",
+    },
+    {
+        "id": "ind-nmpa-contezolid-2026",
+        "title": "国家药监局批准 1 类创新药注射用乙磷康替唑胺钠（优喜泰）上市",
+        "eventTime": "2026-11-26",
+        "publishTime": "2026-11-26T00:00:00+08:00",
+        "sourceName": "国家药品监督管理局（NMPA）",
+        "sourceUrl": "https://www.nmpa.gov.cn/zhuanti/zt2023/ypgzhlfzh/shypqxgg/ggjzcx/20261126172300168.html",
+        "category": "政策动态",
+        "contentType": "approval",
+        "tags": ["NMPA", "乙磷康替唑胺", "优喜泰", "康替唑胺", "革兰阳性菌", "MRSA", "创新药"],
+        "summary": "国家药监局批准上海盟科药业股份有限公司申报的 1 类创新药注射用乙磷康替唑胺钠（商品名优喜泰）上市，适用于治疗由对本品敏感的微生物引起的复杂性皮肤和软组织感染：金黄色葡萄球菌（甲氧西林敏感和耐药菌株）、化脓性链球菌或无乳链球菌。",
+        "impact": "为革兰阳性菌（含 MRSA）复杂性皮肤和软组织感染提供新的国产噁唑烷酮类治疗选择，可能影响 MRSA 感染治疗策略与抗菌药物管理。",
+        "abstract": "国家药监局批准 1 类创新药注射用乙磷康替唑胺钠（优喜泰）上市，用于治疗由对本品敏感的金黄色葡萄球菌（甲氧西林敏感和耐药菌株）、化脓性链球菌或无乳链球菌引起的复杂性皮肤和软组织感染。\n\n原文入口：\n国家药监局批准注射用乙磷康替唑胺钠上市（2026-11-26）：https://www.nmpa.gov.cn/zhuanti/zt2023/ypgzhlfzh/shypqxgg/ggjzcx/20261126172300168.html",
+        "scores": {"policyImpact": 8, "marketImpact": 8, "breakthrough": 9, "competitiveImpact": 8, "timelinessAuthority": 10, "totalScore": 43},
+        "totalScore": 43,
+        "isCluster": False,
+        "factType": "fact",
+        "sourceType": "regulatory",
+        "sourceId": "nmpa-manual",
+        "language": "zh",
+        "geographicScope": "china",
+        "approvalStatus": "approved",
+        "marketAccessType": "nmpa",
+    },
+    {
         "id": "ind-nhsa-2026-catalog",
         "title": "2026 年国家医保药品目录发布（新增 107 种药品）",
         "eventTime": "2026-11-14",
@@ -633,6 +691,16 @@ KEYWORD_GROUPS = {
             r"\bARDS\b", r"急性呼吸窘迫",
         ],
     },
+    "respiratory": {
+        "label": "呼吸道监测",
+        "weight": 3,
+        "patterns": [
+            r"急性呼吸道", r"呼吸道传染病", r"呼吸道病原", r"呼吸道样本",
+            r"哨点监测", r"哨点医院", r"流感样病例", r"流感监测", r"流感病毒",
+            r"人偏肺", r"鼻病毒", r"呼吸道合胞", r"副流感", r"肺炎支原体",
+            r"腺病毒", r"普通冠状病毒", r"博卡病毒", r"新型冠状病毒",
+        ],
+    },
     "imaging": {
         "label": "感染影像",
         "weight": 2,
@@ -662,6 +730,16 @@ KEYWORD_GROUPS = {
 
 # 标签候选词（命中后加入 tags）
 TAG_KEYWORDS = {
+    "呼吸道病原": "呼吸道病原监测",
+    "哨点监测": "哨点监测",
+    "流感样病例": "流感样病例",
+    "流感病毒": "流感病毒",
+    "人偏肺病毒": "人偏肺病毒",
+    "鼻病毒": "鼻病毒",
+    "呼吸道合胞病毒": "呼吸道合胞病毒",
+    "副流感病毒": "副流感病毒",
+    "肺炎支原体": "肺炎支原体",
+    "新冠": "新型冠状病毒",
     "曲霉": "曲霉",
     "毛霉": "毛霉",
     "念珠菌": "念珠菌",
@@ -738,7 +816,7 @@ SOURCE_TYPES = {"regulatory", "society", "enterprise", "journal", "database", "m
 # contentType 枚举（与 src/types/content.ts 完全一致；resource=机构资源入口）
 CONTENT_TYPES = {
     "policy", "approval", "safety", "research", "guideline",
-    "consensus", "surveillance", "news", "resource", "other",
+    "consensus", "surveillance", "publicHealth", "news", "resource", "other",
 }
 
 # 预印本来源提示（结合来源期刊名与原文元数据判定，不做纯标题猜测）
@@ -1746,6 +1824,8 @@ def determine_category(text: str, group_scores: dict, feed: dict) -> str:
         return "真菌与耐药"
     if "amr" in group_scores:
         return "AMR"
+    if "respiratory" in group_scores:
+        return "呼吸道监测"
     if "imaging" in group_scores:
         return "感染影像"
     if "ai_clinical" in group_scores:
@@ -1883,6 +1963,7 @@ def _build_source_name_map() -> dict[str, str]:
         m[feed["name"]] = feed["id"]
     for src in CURATED_SOURCES:
         m[src["name"]] = src["id"]
+    m["中国疾病预防控制中心（中国疾控中心）"] = "china-cdc"
     return m
 
 
@@ -1913,6 +1994,8 @@ def _infer_source_id(record: dict, name_map: dict[str, str]) -> str | None:
         return "nmpa"
     if name.startswith("WHO GLASS"):
         return "glass"
+    if name.startswith(("中国疾病预防控制中心", "中国疾控中心")):
+        return "china-cdc"
     return None
 
 
@@ -2154,6 +2237,8 @@ def build_industry_entry(item: dict, feed: dict, group_scores: dict, tags: list[
         impact += "涉及深部真菌感染诊疗进展，"
     if "amr" in group_scores:
         impact += "关注耐药菌（含 CRAB/CRE）流行病学与治疗策略，"
+    if "respiratory" in group_scores:
+        impact += "涉及呼吸道病原监测与季节性流行趋势，"
     if "imaging" in group_scores:
         impact += "包含感染影像学新方法，"
     if "ai_clinical" in group_scores:
@@ -2661,6 +2746,180 @@ def fetch_nmpa_column(name: str, url: str, content_type: str) -> tuple[bool, lis
         return False, []
 
 
+def _parse_cdc_list(html: str) -> list[dict]:
+    """解析中国疾控中心栏目静态列表页，返回 [{title, link, pubdate, description}]。"""
+    results = []
+    for li in re.findall(r"<li[\s\S]*?</li>", html, flags=re.I):
+        m = re.search(
+            r'<a\s+[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<span>\s*(\d{4}-\d{2}-\d{2})\s*</span>',
+            li,
+            flags=re.I,
+        )
+        if not m:
+            continue
+        title = clean_html(m.group(2))
+        if not title:
+            continue
+        sm = re.search(r'<p class="zy">([\s\S]*?)</p>', li, flags=re.I)
+        results.append({
+            "title": title,
+            "link": m.group(1),
+            "pubdate": m.group(3),
+            "description": clean_html(sm.group(1)) if sm else "",
+        })
+    return results
+
+
+def _fetch_cdc_detail(url: str) -> dict:
+    """抓取单篇周报详情页，提取 ILI%、门急诊/住院前三病原体与分析段落（失败返回空字典）。"""
+    try:
+        r = requests.get(url, headers=BROWSER_HEADERS, timeout=REQUEST_TIMEOUT)
+        r.raise_for_status()
+        r.encoding = "utf-8"
+    except Exception:
+        return {}
+    text = clean_html(r.text)
+    detail: dict = {}
+    m = re.search(r"流感样病例百分比）为\s*([\d.]+)%", text)
+    if m:
+        detail["ili"] = m.group(1)
+    m = re.search(r"门急诊流感样病例呼吸道样本检测阳性率前三位病原体为\s*([^；。]+)", text)
+    if m:
+        detail["top3_out"] = m.group(1).strip()
+    m = re.search(r"住院严重急性呼吸道感染病例呼吸道样本检测阳性率前三位病原体为\s*([^；。]+)", text)
+    if m:
+        detail["top3_in"] = m.group(1).strip()
+    m = re.search(r"((?:20\d{2})年第\d+周（.*?)二、分析及健康提示", text)
+    if m:
+        detail["result_text"] = m.group(1).strip()[:1200]
+    m = re.search(r"二、分析及健康提示\s*(.*?)(?:当前，|为防范|$)", text)
+    if m:
+        detail["analysis"] = m.group(1).strip()
+    return detail
+
+
+def _sentence_excerpt(text: str, max_sentences: int = 2, max_chars: int = 180) -> str:
+    """按中文句号截取完整句子，避免把半句话截断进摘要/影响评估。"""
+    sentences = [s.strip() for s in re.split(r"。", text or "") if s.strip()]
+    picked: list[str] = []
+    total = 0
+    for s in sentences:
+        if len(picked) >= max_sentences or total + len(s) > max_chars:
+            break
+        picked.append(s)
+        total += len(s)
+    return "。".join(picked) + "。" if picked else ""
+
+
+def fetch_cdc_column(name: str, url: str) -> tuple[bool, list[dict]]:
+    """抓取中国疾控中心官方监测栏目（静态 HTML，带缓存 + 失败冷却 + 最新条目详情补全）。"""
+    cache_id = "cdc-" + hashlib.md5(url.encode("utf-8")).hexdigest()[:8]
+    if is_failure_cooled_down(cache_id):
+        print(f"  [{name}] 跳过（失败冷却期内）")
+        return False, []
+    cached = get_cached_feed(cache_id)
+    if cached is not None:
+        cached = [it for it in cached if (it.get("pubdate") or "") >= CDC_SENTINEL_SINCE]
+        print(f"  [{name}] 使用本地缓存 {len(cached)} 条")
+        return True, cached[:MAX_ITEMS_PER_FEED]
+    try:
+        r = requests.get(url, headers=BROWSER_HEADERS, timeout=REQUEST_TIMEOUT)
+        r.raise_for_status()
+        r.encoding = "utf-8"
+        items = _parse_cdc_list(r.text)[:MAX_ITEMS_PER_FEED]
+        items = [it for it in items if (it.get("pubdate") or "") >= CDC_SENTINEL_SINCE]
+        if not items:
+            # 栏目页正常应有条目；0 条视为解析失败，避免把结构变化误报成「无新增」
+            record_failure(cache_id, "栏目页未解析到条目", url)
+            print(f"  [{name}] 未解析到条目（已记录冷却）")
+            return False, []
+        base_feed = {"url": url, "base_url": url}
+        for it in items[:CDC_DETAIL_LIMIT]:
+            detail = _fetch_cdc_detail(resolve_link(it["link"], base_feed))
+            if detail:
+                it["detail"] = detail
+        save_cached_feed(cache_id, items)
+        clear_failure(cache_id)
+        print(f"  [{name}] 抓取 {len(items)} 条")
+        return True, items
+    except Exception as e:
+        record_failure(cache_id, str(e), url)
+        print(f"  [{name}] 抓取失败（已记录冷却）: {e}")
+        return False, []
+
+
+def _cdc_pathogen_names(text: str) -> list[str]:
+    """从「流感病毒（32.8%）、鼻病毒（7.4%）…」提取前三位病原体名称。"""
+    names: list[str] = []
+    for part in re.split(r"[、，,]", text or ""):
+        name = re.sub(r"（[^）]*）|\([^)]*\)", "", part).strip()
+        name = re.sub(r"\s*\d+(?:\.\d+)?%", "", name).strip()
+        if name and name not in names:
+            names.append(name)
+    return names[:3]
+
+
+def build_cdc_entry(item: dict, feed: dict, group_scores: dict, tags: list[str]) -> dict:
+    """构建中国疾控中心呼吸道哨点监测条目（contentType=publicHealth，禁止归入耐药监测）。"""
+    title = item.get("title", "").strip()
+    desc = clean_html(item.get("description", ""))
+    url = resolve_link(item.get("link", ""), feed)
+    pub = parse_date_or_none(item.get("pubdate", ""))
+    detail = item.get("detail") or {}
+    eid = make_id("ind", f"cdc:{url}")
+
+    summary_parts = []
+    if detail.get("ili"):
+        summary_parts.append(f"全国哨点医院流感样病例百分比 {detail['ili']}%")
+    if detail.get("top3_out"):
+        summary_parts.append(f"门急诊流感样病例呼吸道样本阳性率前三位：{detail['top3_out']}")
+    summary = "；".join(summary_parts) + "。" if summary_parts else (desc[:200] if desc else title)
+
+    impact = "来自中国疾控中心官方周报，反映急性呼吸道传染病哨点监测的病原谱与流行强度；"
+    analysis_excerpt = _sentence_excerpt(detail.get("analysis", ""))
+    if analysis_excerpt:
+        impact += analysis_excerpt
+    else:
+        impact += "建议结合本地监测数据与临床实际综合判断。"
+
+    abstract_parts = []
+    if detail.get("result_text"):
+        abstract_parts.append(detail["result_text"])
+    elif desc:
+        abstract_parts.append(desc)
+    if analysis_excerpt:
+        abstract_parts.append("分析及健康提示：" + analysis_excerpt)
+    abstract_parts.append(f"原文：{url}")
+    abstract = "\n\n".join(abstract_parts)
+
+    merged_tags = list(dict.fromkeys(["呼吸道病原监测", "哨点监测"] + list(tags)))[:8]
+    scores = score_industry(f"{title} {desc} {abstract}", group_scores, feed["authority"])
+
+    entry = {
+        "id": eid,
+        "title": title,
+        "eventTime": pub[:10] if pub else None,
+        "publishTime": pub,
+        "sourceName": feed["name"],
+        "sourceUrl": url,
+        "category": "呼吸道监测",
+        "tags": merged_tags,
+        "summary": summary,
+        "impact": impact,
+        "abstract": abstract,
+        "scores": scores,
+        "totalScore": scores["totalScore"],
+        "isCluster": False,
+        "factType": "fact",
+        "contentType": "publicHealth",
+        "sourceQuery": item.get("query") or feed.get("name"),
+    }
+    pathogens = _cdc_pathogen_names(detail.get("top3_out", ""))
+    if pathogens:
+        entry["pathogens"] = pathogens
+    return apply_schema_fields(entry, feed, item, "news")
+
+
 def build_regulatory_entry(item: dict, feed: dict, group_scores: dict, tags: list[str]) -> dict:
     """构建官方药品审批/监管行业资讯条目（映射 approvalStatus/policyStatus/marketAccessType）。"""
     title = item.get("title", "").strip()
@@ -2991,9 +3250,55 @@ def merge_glass_report_pairs(entries: list[dict]) -> list[dict]:
 
 
 # ============================================================
-# 主流程
+# 采集日志：逐来源记录候选 / 通过筛选 / 写入与状态
 # ============================================================
+RUN_REPORT: list[dict] = []
+_STATUS_LABEL = {
+    "success": "成功",
+    "noNew": "无新增",
+    "failed": "失败",
+    "skipped": "跳过",
+    "manual": "人工维护",
+}
+
+
+def report_source(name: str, status: str, candidates: int = 0, passed: int = 0,
+                  written: int = 0, note: str = "") -> None:
+    """记录单个来源本次采集结果，供运行日志与末尾汇总使用。"""
+    RUN_REPORT.append({
+        "name": name,
+        "status": status,
+        "candidates": candidates,
+        "passed": passed,
+        "written": written,
+        "note": note,
+    })
+    label = _STATUS_LABEL.get(status, status)
+    suffix = f"（{note}）" if note else ""
+    print(f"  [{name}] {label}：候选 {candidates} / 通过筛选 {passed} / 写入 {written}{suffix}")
+
+
+def print_run_report() -> None:
+    """打印逐来源采集明细，便于发现某个栏目单独停更。"""
+    print("\n===== 各来源采集明细 =====")
+    for r in RUN_REPORT:
+        label = _STATUS_LABEL.get(r["status"], r["status"])
+        suffix = f"（{r['note']}）" if r["note"] else ""
+        print(
+            f"{label}\t{r['name']}\t候选 {r['candidates']} / "
+            f"通过筛选 {r['passed']} / 写入 {r['written']}{suffix}"
+        )
+    counts = {k: sum(1 for r in RUN_REPORT if r["status"] == k) for k in _STATUS_LABEL}
+    print(
+        "汇总："
+        + "，".join(f"{_STATUS_LABEL[k]} {v}" for k, v in counts.items() if v)
+    )
+
+
 def main(argv: list[str] | None = None) -> None:
+    # ========================================================
+    # 主流程
+    # ========================================================
     # 受控输出目录：--output-dir DIR（B1.1.2 验证用，不覆盖 src/data/auto/ 生产数据）
     global OUTPUT_DIR, INDUSTRY_PATH, RESEARCH_PATH
     if argv is None:
@@ -3022,6 +3327,8 @@ def main(argv: list[str] | None = None) -> None:
         ok, items = fetch_feed(feed)
         if ok:
             successful_task_keys.add(feed["id"])
+        before_ind, before_res = len(industry_entries), len(research_entries)
+        passed = 0
         for item in items:
             title = item.get("title", "")
             desc = clean_html(item.get("description", ""))
@@ -3030,6 +3337,7 @@ def main(argv: list[str] | None = None) -> None:
             total, group_scores, tags = score_relevance(text)
             if total < RELEVANCE_THRESHOLD:
                 continue  # 不相关，跳过
+            passed += 1
 
             if feed["kind"] == "research":
                 entry = build_research_entry(item, feed, group_scores, tags)
@@ -3038,6 +3346,12 @@ def main(argv: list[str] | None = None) -> None:
                 entry = build_industry_entry(item, feed, group_scores, tags)
                 if entry["totalScore"] >= TOTAL_SCORE_THRESHOLD:
                     industry_entries.append(entry)
+        written = (len(industry_entries) - before_ind) + (len(research_entries) - before_res)
+        report_source(
+            feed["name"],
+            "failed" if not ok else ("success" if written else "noNew"),
+            len(items), passed, written,
+        )
 
     # ---- 1b. 抓取 PubMed（E-utilities API）----
     print("\n[1b/3] 抓取 PubMed 文献...")
@@ -3059,6 +3373,8 @@ def main(argv: list[str] | None = None) -> None:
             successful_task_keys.add(f"pubmed::{query['name']}")
         else:
             pubmed_all_ok = False
+        before_res = len(research_entries)
+        passed = 0
         for item in items:
             title = item.get("title", "")
             desc = clean_html(item.get("description", ""))
@@ -3068,9 +3384,16 @@ def main(argv: list[str] | None = None) -> None:
             # PubMed 文献本身就是高价值来源，降低相关性门槛
             if total < 1 and not any(kw in text.lower() for kw in ["fungal", "aspergill", "candida", "acinetobacter", "carbapenem", "imaging"]):
                 continue
+            passed += 1
 
             entry = build_research_entry(item, feed_meta, group_scores, tags)
             research_entries.append(entry)
+        written = len(research_entries) - before_res
+        report_source(
+            query["name"],
+            "failed" if not ok else ("success" if written else "noNew"),
+            len(items), passed, written,
+        )
 
     # 全部 PubMed 查询成功时，旧 PubMed 记录（无 sourceQuery）按快照丢弃，避免残留旧数据
     if pubmed_all_ok:
@@ -3096,6 +3419,8 @@ def main(argv: list[str] | None = None) -> None:
             successful_task_keys.add(f"clinicaltrials::{query['name']}")
         else:
             clinicaltrials_all_ok = False
+        before_res = len(research_entries)
+        passed = 0
         for item in items:
             title = item.get("title", "")
             desc = clean_html(item.get("description", ""))
@@ -3105,9 +3430,16 @@ def main(argv: list[str] | None = None) -> None:
             # 临床试验注册信息按疾病（query.cond）匹配，本身即高价值抗感染来源
             if total < 1:
                 continue
+            passed += 1
 
             entry = build_clinicaltrial_entry(item, feed_meta, group_scores, tags)
             research_entries.append(entry)
+        written = len(research_entries) - before_res
+        report_source(
+            query["name"],
+            "failed" if not ok else ("success" if written else "noNew"),
+            len(items), passed, written,
+        )
 
     # 全部 ClinicalTrials 查询成功时，旧 ClinicalTrials 记录（无 sourceQuery）按快照丢弃
     if clinicaltrials_all_ok:
@@ -3135,6 +3467,8 @@ def main(argv: list[str] | None = None) -> None:
                 successful_task_keys.add(f"{sid}::{query['name']}")
         else:
             ictrp_all_ok = False
+        before_res = len(research_entries)
+        passed = 0
         for item in items:
             title = item.get("title", "")
             text = title
@@ -3143,9 +3477,16 @@ def main(argv: list[str] | None = None) -> None:
             # WHO ICTRP 检索按疾病关键词匹配，本身即高价值抗感染来源
             if total < 1:
                 continue
+            passed += 1
 
             entry = build_ictrp_entry(item, feed_meta, group_scores, tags)
             research_entries.append(entry)
+        written = len(research_entries) - before_res
+        report_source(
+            query["name"],
+            "failed" if not ok else ("success" if written else "noNew"),
+            len(items), passed, written,
+        )
 
     # 全部 WHO ICTRP 查询成功时，旧 ChiCTR 记录（无 sourceQuery）按快照丢弃
     if ictrp_all_ok:
@@ -3166,26 +3507,38 @@ def main(argv: list[str] | None = None) -> None:
     ok, fda_items = fetch_fda_approvals()
     if ok:
         successful_task_keys.add("fda::FDA 药品批准")
+    before_ind = len(industry_entries)
+    passed = 0
     for item in fda_items:
         text = f"{item.get('title', '')} {item.get('description', '')}"
         total, group_scores, tags = score_relevance(text)
         if total < 1:
             continue
+        passed += 1
         entry = build_regulatory_entry(item, fda_feed_meta, group_scores, tags)
         if entry["totalScore"] >= TOTAL_SCORE_THRESHOLD:
             industry_entries.append(entry)
+    written = len(industry_entries) - before_ind
+    report_source("FDA 药品批准", "failed" if not ok else ("success" if written else "noNew"),
+                  len(fda_items), passed, written)
 
     ok, fda_enforcement_items = fetch_fda_enforcement()
     if ok:
         successful_task_keys.add("fda::FDA 药品召回")
+    before_ind = len(industry_entries)
+    passed = 0
     for item in fda_enforcement_items:
         text = f"{item.get('title', '')} {item.get('description', '')}"
         total, group_scores, tags = score_relevance(text)
         if total < 1:
             continue
+        passed += 1
         entry = build_regulatory_entry(item, fda_feed_meta, group_scores, tags)
         if entry["totalScore"] >= TOTAL_SCORE_THRESHOLD:
             industry_entries.append(entry)
+    written = len(industry_entries) - before_ind
+    report_source("FDA 药品召回", "failed" if not ok else ("success" if written else "noNew"),
+                  len(fda_enforcement_items), passed, written)
 
     # ---- 1f. 抓取 EMA 官方药品审批与监管数据（上市许可 / 新闻公告） ----
     print("\n[1f/3] 抓取 EMA 官方药品审批与监管数据...")
@@ -3202,26 +3555,38 @@ def main(argv: list[str] | None = None) -> None:
     ok, ema_items = fetch_ema_medicines()
     if ok:
         successful_task_keys.add("ema::EMA 药品上市许可")
+    before_ind = len(industry_entries)
+    passed = 0
     for item in ema_items:
         text = f"{item.get('title', '')} {item.get('description', '')}"
         total, group_scores, tags = score_relevance(text)
         if total < 1:
             continue
+        passed += 1
         entry = build_regulatory_entry(item, ema_feed_meta, group_scores, tags)
         if entry["totalScore"] >= TOTAL_SCORE_THRESHOLD:
             industry_entries.append(entry)
+    written = len(industry_entries) - before_ind
+    report_source("EMA 药品上市许可", "failed" if not ok else ("success" if written else "noNew"),
+                  len(ema_items), passed, written)
 
     ok, ema_news_items = _fetch_regulatory_rss("ema-news", "EMA 新闻与公告", EMA_NEWS_URL, "ema", "policy")
     if ok:
         successful_task_keys.add("ema::EMA 新闻与公告")
+    before_ind = len(industry_entries)
+    passed = 0
     for item in ema_news_items:
         text = f"{item.get('title', '')} {item.get('description', '')}"
         total, group_scores, tags = score_relevance(text)
         if total < 1:
             continue
+        passed += 1
         entry = build_regulatory_entry(item, ema_feed_meta, group_scores, tags)
         if entry["totalScore"] >= TOTAL_SCORE_THRESHOLD:
             industry_entries.append(entry)
+    written = len(industry_entries) - before_ind
+    report_source("EMA 新闻与公告", "failed" if not ok else ("success" if written else "noNew"),
+                  len(ema_news_items), passed, written)
 
     # ---- 1g. 抓取 NMPA 官方药品审批与监管数据（公告通告 / 监管动态 / 批件发布） ----
     print("\n[1g/3] 抓取 NMPA 官方药品审批与监管数据...")
@@ -3240,14 +3605,53 @@ def main(argv: list[str] | None = None) -> None:
         ok, items = fetch_nmpa_column(name, url, content_type)
         if ok:
             successful_task_keys.add(f"nmpa::{name}")
+        before_ind = len(industry_entries)
+        passed = 0
         for item in items:
             text = item.get("title", "")
             total, group_scores, tags = score_relevance(text)
             if total < 1:
                 continue
+            passed += 1
             entry = build_regulatory_entry(item, nmpa_feed_meta, group_scores, tags)
             if entry["totalScore"] >= TOTAL_SCORE_THRESHOLD:
                 industry_entries.append(entry)
+        written = len(industry_entries) - before_ind
+        report_source(name, "failed" if not ok else ("success" if written else "noNew"),
+                      len(items), passed, written)
+
+    # ---- 1g2. 抓取中国疾控中心呼吸道哨点监测（官方周报，连续多期） ----
+    print("\n[1g2/3] 抓取中国疾控中心呼吸道哨点监测...")
+    cdc_feed_meta = {
+        "id": "china-cdc",
+        "name": "中国疾病预防控制中心（中国疾控中心）",
+        "url": CDC_SENTINEL_URL,
+        "base_url": CDC_SENTINEL_URL,
+        "authority": 10,
+        "default_category": "呼吸道监测",
+        "content_type": "publicHealth",
+        "source_type": "regulatory",
+        "language": "zh",
+        "geographic_scope": "china",
+    }
+    ok, cdc_items = fetch_cdc_column(CDC_SENTINEL_NAME, CDC_SENTINEL_URL)
+    if ok:
+        successful_task_keys.add("china-cdc")
+    before_ind = len(industry_entries)
+    passed = 0
+    for item in cdc_items:
+        text = f"{item.get('title', '')} {item.get('description', '')}"
+        total, group_scores, tags = score_relevance(text)
+        if total < RELEVANCE_THRESHOLD:
+            continue
+        passed += 1
+        item["query"] = CDC_SENTINEL_NAME
+        entry = build_cdc_entry(item, cdc_feed_meta, group_scores, tags)
+        if entry["totalScore"] >= TOTAL_SCORE_THRESHOLD:
+            industry_entries.append(entry)
+    written = len(industry_entries) - before_ind
+    report_source(CDC_SENTINEL_NAME, "failed" if not ok else ("success" if written else "noNew"),
+                  len(cdc_items), passed, written)
 
     # ---- 1h. 抓取 WHO GLASS 全球耐药监测报告（AMR / AMU） ----
     print("\n[1h/3] 抓取 WHO GLASS 全球耐药监测报告...")
@@ -3264,20 +3668,27 @@ def main(argv: list[str] | None = None) -> None:
     ok, glass_items = fetch_glass_reports()
     if ok:
         successful_task_keys.add("glass::WHO GLASS 监测报告")
+    before_ind = len(industry_entries)
+    passed = 0
     for item in glass_items:
         text = f"{item.get('title', '')} {item.get('description', '')}"
         total, group_scores, tags = score_relevance(text)
         if total < 1:
             continue
+        passed += 1
         entry = build_surveillance_entry(item, glass_feed_meta, group_scores, tags)
         if entry["totalScore"] >= TOTAL_SCORE_THRESHOLD:
             industry_entries.append(entry)
+    written = len(industry_entries) - before_ind
+    report_source("WHO GLASS 监测报告", "failed" if not ok else ("success" if written else "noNew"),
+                  len(glass_items), passed, written)
 
     # 合并 WHO GLASS 同一报告的完整版与摘要版（如 2025 报告），避免重复展示
     industry_entries = merge_glass_report_pairs(industry_entries)
 
     # ---- 2. 录入无 RSS 的权威源（静态知识库条目） ----
     print("\n[2/3] 录入静态权威源条目...")
+    curated_before_ind, curated_before_res = len(industry_entries), len(research_entries)
     for src in CURATED_SOURCES:
         successful_task_keys.add(src["id"])
         text = f"{src['name']} {src['description']}"
@@ -3316,6 +3727,14 @@ def main(argv: list[str] | None = None) -> None:
             entry["totalScore"] = entry["scores"]["totalScore"]
             if entry["totalScore"] >= TOTAL_SCORE_THRESHOLD:
                 industry_entries.append(apply_schema_fields(entry, src, {}, "news"))
+    report_source(
+        "静态权威源清单",
+        "manual",
+        len(CURATED_SOURCES),
+        len(CURATED_SOURCES),
+        (len(industry_entries) - curated_before_ind) + (len(research_entries) - curated_before_res),
+        note="人工维护",
+    )
 
     # ---- 2b. 录入国内人工补录资讯（受限来源，稳定 id，每次运行重放） ----
     now_iso = datetime.now(TZ_CN).isoformat()
@@ -3331,6 +3750,12 @@ def main(argv: list[str] | None = None) -> None:
         entry["lastCheckedAt"] = now_iso
         industry_entries.append(entry)
         successful_task_keys.add(entry["sourceId"])
+
+    manual_counts: dict[str, int] = {}
+    for m in MANUAL_INDUSTRY_NEWS:
+        manual_counts[m["sourceName"]] = manual_counts.get(m["sourceName"], 0) + 1
+    for src_name, cnt in manual_counts.items():
+        report_source(src_name, "manual", cnt, cnt, cnt, note="人工维护重放")
 
     # ---- 2c. 录入人工精选科研文献（重要综述/共识，稳定 id，每次运行重放） ----
     for m in MANUAL_RESEARCH_NEWS:
@@ -3395,6 +3820,8 @@ def main(argv: list[str] | None = None) -> None:
     res_types = Counter(e.get("studyType", "未设置") for e in research_entries)
     print(f"\n行业分类分布: {dict(ind_cats)}")
     print(f"科研类型分布: {dict(res_types)}")
+
+    print_run_report()
 
 
 if __name__ == "__main__":

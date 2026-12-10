@@ -21,6 +21,7 @@ const contentTypeLabel: Record<string, { text: string; class: string }> = {
   policy: { text: '政策动态', class: 'bg-blue-50 text-blue-700 border border-blue-200' },
   approval: { text: '药品审批', class: 'bg-emerald-50 text-emerald-700 border border-emerald-200' },
   surveillance: { text: '耐药监测', class: 'bg-orange-50 text-orange-700 border border-orange-200' },
+  publicHealth: { text: '呼吸道监测', class: 'bg-sky-50 text-sky-700 border border-sky-200' },
   news: { text: '行业动态', class: 'bg-neutral-100 text-neutral-600 border border-neutral-200' },
   resource: { text: '资源', class: 'bg-neutral-100 text-neutral-600 border border-neutral-200' },
 };
@@ -31,12 +32,13 @@ const typeTabs = [
   { key: 'policy', label: '政策动态' },
   { key: 'approval', label: '药品审批' },
   { key: 'surveillance', label: '耐药监测' },
+  { key: 'publicHealth', label: '呼吸道监测' },
   { key: 'other', label: '其他' },
 ];
 
 // 将 contentType 归一化到筛选分组
 function ctypeGroup(ctype?: string): string {
-  if (ctype === 'policy' || ctype === 'approval' || ctype === 'surveillance') return ctype;
+  if (ctype === 'policy' || ctype === 'approval' || ctype === 'surveillance' || ctype === 'publicHealth') return ctype;
   return 'other';
 }
 
@@ -195,6 +197,7 @@ const currentYear = new Date().getFullYear();
     policy: '暂无政策动态类资讯，后续采集政策与监管文件后将在此展示。',
     approval: '暂无药品审批类资讯。',
     surveillance: '暂无耐药监测类资讯。',
+    publicHealth: '暂无呼吸道监测类资讯。',
     other: '暂无匹配的资讯内容。',
   };
 
