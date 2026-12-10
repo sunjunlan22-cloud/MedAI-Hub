@@ -443,6 +443,15 @@
       "source": "临床微生物学常用缩写（IDSA AMR Guidance）",
       "ambiguous": false,
       "note": ""
+    },
+    {
+      "id": "sul-dur",
+      "label": "SUL-DUR = 舒巴坦/度洛巴坦（sulbactam-durlobactam，商品名鼎优乐/Xacduro）",
+      "queries": ["SUL-DUR", "SUL DUR", "sulbactam-durlobactam", "舒巴坦/度洛巴坦", "舒巴坦-度洛巴坦", "鼎优乐", "Xacduro", "XACDURO"],
+      "expansions": ["SUL-DUR", "舒巴坦", "度洛巴坦", "sulbactam", "durlobactam", "鼎优乐", "Xacduro"],
+      "source": "药品通用名/商品名对照（NMPA 说明书）",
+      "ambiguous": false,
+      "note": ""
     }
   ]
 }

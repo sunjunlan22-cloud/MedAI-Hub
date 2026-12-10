@@ -134,6 +134,38 @@ for (const g of guideDocs) {
   });
 }
 
+// 药品说明书
+const labelDocs = await getCollection('drug-labels');
+for (const l of labelDocs) {
+  if (l.data.draft) continue;
+  const bodyText = (l.body ?? '').replace(/[#*_`>\[\]()|-]/g, ' ').toLowerCase();
+  docs.push({
+    id: `drug-label:${l.id}`,
+    section: 'drug-label',
+    sectionLabel: '药品说明书',
+    title: l.data.drugName,
+    text: [
+      l.data.drugName,
+      l.data.brandNames?.join(' ') ?? '',
+      l.data.manufacturer,
+      l.data.antibioticClass,
+      l.data.indications?.join(' ') ?? '',
+      l.data.tags?.join(' ') ?? '',
+      l.data.description,
+      bodyText,
+    ].join(' ').toLowerCase(),
+    href: `/drug-labels/${l.id}`,
+    source: l.data.manufacturer,
+    year: yearOf(l.data.reviewDate),
+    litType: '药品说明书',
+    litTypeLabel: '药品说明书',
+    abstract: l.data.description || l.data.indications?.[0] || '',
+    pmid: '',
+    doi: '',
+    isExternal: false,
+  });
+}
+
 // AI 工具
 for (const t of (aiToolsData as any).tools ?? []) {
   docs.push({
@@ -271,6 +303,7 @@ const meta = { litTypes: [...litTypeMap.entries()], sources: sourceList };
     { value: 'all', label: '全部' },
     { value: 'research', label: '科研前沿' },
     { value: 'guide', label: '抗感染指南' },
+    { value: 'drug-label', label: '药品说明书' },
     { value: 'industry', label: '行业资讯' },
   ];
 
@@ -278,6 +311,7 @@ const meta = { litTypes: [...litTypeMap.entries()], sources: sourceList };
     research: 'bg-purple-50 text-purple-700',
     industry: 'bg-blue-50 text-blue-700',
     guide: 'bg-green-50 text-green-700',
+    'drug-label': 'bg-amber-50 text-amber-700',
     'ai-tool': 'bg-cyan-50 text-cyan-700',
   };
 

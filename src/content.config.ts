@@ -53,6 +53,32 @@ const guides = defineCollection({
     }),
 });
 
+const drugLabels = defineCollection({
+  type: 'content',
+  schema: z.object({
+    drugName: z.string(),
+    brandNames: z.array(z.string()).default([]),
+    manufacturer: z.string(),
+    dosageForm: z.string(),
+    strengths: z.array(z.string()).default([]),
+    atcCode: z.string().optional(),
+    antibioticClass: z.string(),
+    indications: z.array(z.string()).default([]),
+    contraindications: z.array(z.string()).default([]),
+    specialPopulations: z.array(z.string()).default([]),
+    renalAdjustment: z.boolean().default(false),
+    hepaticAdjustment: z.boolean().default(false),
+    drugInteractions: z.array(z.string()).default([]),
+    preparation: z.string().default(''),
+    sourceUrl: z.string().url(),
+    reviewDate: z.string(),
+    tags: z.array(z.string()).default([]),
+    description: z.string().default(''),
+    draft: z.boolean().default(false),
+  }),
+});
+
 export const collections = {
   guides,
+  'drug-labels': drugLabels,
 };
